@@ -34,6 +34,10 @@ interface Props {
   className?: string
   /** Which search the toggle opens on. The homepage leads with cabins; /private-events with the whole property. */
   defaultMode?: 'property' | 'cabin'
+  /** Whole property only, no toggle (the group landing pages). */
+  propertyOnly?: boolean
+  /** Where "ask us" links point. Defaults to the /private-events form. */
+  inquiryHref?: string
 }
 
 /**
@@ -41,8 +45,13 @@ interface Props {
  * Hands off to the Cloudbeds hosted engine; the whole property option
  * pre-selects the Full Property room type.
  */
-export default function PropertyDateSearch({ className = '', defaultMode = 'cabin' }: Props) {
-  const [mode, setMode] = useState<'property' | 'cabin'>(defaultMode)
+export default function PropertyDateSearch({
+  className = '',
+  defaultMode = 'cabin',
+  propertyOnly = false,
+  inquiryHref = '/private-events#inquiry',
+}: Props) {
+  const [mode, setMode] = useState<'property' | 'cabin'>(propertyOnly ? 'property' : defaultMode)
   const [today, setToday] = useState('')
   const [checkin, setCheckin] = useState('')
   const [checkout, setCheckout] = useState('')
@@ -126,21 +135,25 @@ export default function PropertyDateSearch({ className = '', defaultMode = 'cabi
 
   return (
     <div className={className}>
-      <div
-        className="mx-auto mb-3 hidden w-fit rounded-full bg-[#f7f2e4] p-1 shadow-lg md:flex"
-        role="group"
-        aria-label="What to search"
-      >
-        {toggleButtons}
-      </div>
+      {!propertyOnly && (
+        <div
+          className="mx-auto mb-3 hidden w-fit rounded-full bg-[#f7f2e4] p-1 shadow-lg md:flex"
+          role="group"
+          aria-label="What to search"
+        >
+          {toggleButtons}
+        </div>
+      )}
       <form
         onSubmit={onSubmit}
         className="rounded-2xl bg-[#f7f2e4] p-5 shadow-xl md:flex md:items-end md:gap-4 md:p-6"
         aria-label="Check the whole property"
       >
-        <div className="mb-4 flex w-full rounded-full bg-[#253136]/10 p-1 md:hidden" role="group" aria-label="What to search">
-          {toggleButtons}
-        </div>
+        {!propertyOnly && (
+          <div className="mb-4 flex w-full rounded-full bg-[#253136]/10 p-1 md:hidden" role="group" aria-label="What to search">
+            {toggleButtons}
+          </div>
+        )}
         <div className="md:flex-1">
           <label htmlFor="ps-checkin" className={label}>Check in</label>
           <input
@@ -207,25 +220,26 @@ export default function PropertyDateSearch({ className = '', defaultMode = 'cabi
           ) : avail.status === 'ok' && avail.wholePropertyOpen === false ? (
             <p className="font-body-secondary text-[17px] text-[#253136]">
               The whole property is not open for these dates. Try a nearby weekend, or{' '}
-              <a href="/private-events#inquiry" className="underline underline-offset-2">ask us</a>.
+              <a href={inquiryHref} className="underline underline-offset-2">ask us</a>.
             </p>
           ) : (
-            <p className="font-body-secondary text-[17px] text-[#253136]">
-              Ask us about these dates.{' '}
-              <a href="/private-events#inquiry" className="underline underline-offset-2">Send an inquiry</a>
-              {avail.status === 'error' && (
-                <>
-                  , or{' '}
-                  <a
-                    href={cloudbedsBookingUrl({ checkin, checkout, wholeProperty: true })}
-                    className="underline underline-offset-2"
-                  >
-                    search on Cloudbeds
-                  </a>
-                </>
-              )}
-              .
-            </p>
+            // Live lookup unavailable (e.g. the concierge is down): still let them
+            // book. Cloudbeds shows the real price and availability for the dates.
+            <div className="space-y-4">
+              <p className="font-body-secondary text-[17px] text-[#253136]">
+                See the price and book these dates on our booking page. It opens with the whole property selected.
+              </p>
+              <a
+                href={cloudbedsBookingUrl({ checkin, checkout, wholeProperty: true })}
+                className="inline-flex w-full items-center justify-center rounded-[78px] bg-[#253136] px-6 py-3 text-[13px] font-subhead uppercase tracking-[0.18em] text-[#b3c1ce] transition hover:bg-[#1e282c] md:w-auto md:px-8 md:tracking-[0.22em]"
+              >
+                See price &amp; book
+              </a>
+              <p className="text-[15px] text-[#253136]/65">
+                Rather talk it through first?{' '}
+                <a href={inquiryHref} className="underline underline-offset-2">Ask us</a>.
+              </p>
+            </div>
           )}
         </div>
       )}

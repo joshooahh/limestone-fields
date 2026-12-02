@@ -328,9 +328,9 @@ export function Steps({ items }: { items: { step: string; title: string; body: s
 }
 
 export const STANDARD_STEPS = [
-  { step: '01', title: 'Inquire', body: 'Tell us your dates, your headcount, and what you have in mind. Two minutes, below.' },
-  { step: '02', title: 'Talk', body: 'We reply within two business days with availability, pricing, and honest answers. A call if you want one.' },
-  { step: '03', title: 'Reserve', body: 'A deposit holds your dates. The whole property is yours for the weekend.' },
+  { step: '01', title: 'Pick your dates', body: 'Use the search above to see the price for your dates and whether the whole property is open.' },
+  { step: '02', title: 'Book', body: 'Reserve online in a few minutes. Once it is booked, the whole property is yours for those nights.' },
+  { step: '03', title: 'Plan', body: 'We are in touch to help plan the stay. Questions before you book? Send us a note below and we reply within two business days.' },
   { step: '04', title: 'Arrive', body: 'Check in Friday afternoon. Settle in. Use the place the way you came to use it.' },
 ]
 

@@ -4,6 +4,8 @@ import JsonLd from '@/components/seo/JsonLd'
 import { landingPageSchema, breadcrumbSchema } from '@/lib/schema-constants'
 import LandingShell from '@/components/landing/LandingShell'
 import EventInquiryForm from '@/components/forms/EventInquiryForm'
+import BookTheProperty from '@/components/landing/BookTheProperty'
+import { CABIN_FROM_RATES } from '@/lib/cloudbeds'
 import {
   Argument,
   BODY,
@@ -25,7 +27,8 @@ import {
 
 /**
  * Company retreats / offsites / executive gatherings landing page. Single path
- * to the inquiry form; no site nav. Facts match /private-events. Pricing on inquiry.
+ * to the booking search or the inquiry form; no site nav. Facts match /private-events.
+ * Prices and a whole-property date search are on the page (BookTheProperty).
  */
 
 const PAGE_URL = 'https://limestonefields.com/company-retreats'
@@ -72,8 +75,8 @@ export default function CompanyRetreatsPage() {
         headline="Get the whole team in one place. Then get quiet."
         kicker="A full-property buyout on Lake Limestone"
         subhead="Ten cabins, one barn, sixteen acres, and nobody else on the property. Two hours from Austin, Dallas, and Houston, and a long way from the calendar."
-        ctaText="Start an Inquiry"
-        ctaHref="#inquire"
+        ctaText="See Prices & Dates"
+        ctaHref="#book"
         backgroundImage="/images/landing/aerial-wide.jpg"
         backgroundImageAlt="Aerial view of Limestone Fields on Lake Limestone"
       />
@@ -88,6 +91,11 @@ export default function CompanyRetreatsPage() {
           here, and wakes up here, with no hotel lobby between the last session and the real talk.
         </p>
       </Statement>
+
+      <BookTheProperty
+        title="One price a night. The whole place is yours."
+        intro="Pick your dates and see the price. Midweek is the better rate, and usually the easier calendar. If it's open, you can book it now."
+      />
 
       <Argument
         eyebrow="Why a buyout"
@@ -133,7 +141,7 @@ export default function CompanyRetreatsPage() {
           'Un-facilitated by design. Bring your own facilitator, chef, or programming, or use the space as it is',
         ]}
         photo="barnLounge"
-        footnote="Pricing depends on dates and length of stay and comes with your proposal. Chef, facilitator, and team-building partners available on request."
+        footnote="Chef, facilitator, and team-building partners available on request."
       />
 
       <Days
@@ -229,7 +237,7 @@ export default function CompanyRetreatsPage() {
 
       <FAQ
         items={[
-          ['What does a buyout cost?', 'It depends on dates, length of stay, and whether you want a chef or facilitator arranged. We send real numbers with your proposal within two business days. Tell us the headcount and the dates you are considering.'],
+          ['What does a buyout cost?', `The whole property is $${CABIN_FROM_RATES.fullProperty.toLocaleString('en-US')} a night Sunday to Thursday and $${CABIN_FROM_RATES.fullPropertyWeekend.toLocaleString('en-US')} a night on Friday and Saturday, with a two-night minimum. That is all ten cabins, the barn, and the lakefront for your team alone. Pick your dates in the search above to see the exact price and book. A chef or facilitator is quoted separately.`],
           ['Is there Wi‑Fi and cell service?', 'Yes to both, and we would rather be straight with you about it than oversell it. Tell us what your team needs to run, and we will tell you exactly what to expect before you book.'],
           ['Can you arrange a chef?', 'Yes. We work with chefs who cook over fire in The Commons and the outdoor kitchen, from the farm when the season allows. Or bring your own, or cook together as a team; the kitchen is fully equipped.'],
           ['Is the property facilitated?', 'No, by design. We prepare the property, provide the amenities, and hand you the keys. Bring your own facilitator or programming, or ask us for people we trust.'],
@@ -245,7 +253,7 @@ export default function CompanyRetreatsPage() {
       <Inquire
         eyebrow="Start here"
         title="Tell us about the team."
-        intro="Headcount, the dates you are considering, and what the retreat needs to accomplish. We reply within two business days with availability, pricing, and honest answers."
+        intro="Need a chef or a facilitator, or want to talk it through first? Tell us the headcount, the dates, and what the retreat needs to accomplish. We reply within two business days."
       >
         <EventInquiryForm
           eventType="company_retreat"
@@ -255,7 +263,7 @@ export default function CompanyRetreatsPage() {
           groupLabel="Team size *"
           detailsPlaceholder="What does this retreat need to accomplish? Chef, facilitator, anything we should arrange?"
           submitLabel="Send Inquiry"
-          footnote="We host one group at a time. Pricing and availability come with your proposal; midweek dates are often open."
+          footnote="We host one group at a time. Midweek dates are often open."
         />
       </Inquire>
     </LandingShell>

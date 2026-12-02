@@ -128,7 +128,12 @@ export const CABIN_FROM_RATES = {
   standardCabin: 169,
   cabinSuite: 229,
   fullProperty: 1870,
+  /** Friday and Saturday nights: $4,280 for Feb 5–7, 2027, read 2026-12-02. */
+  fullPropertyWeekend: 2140,
 } as const
+
+/** Whole-property sleeping capacity, for "per person" math on the group pages. */
+export const FULL_PROPERTY_SLEEPS = 26
 
 export function fromRateLabel(rate: number): string {
   return `From $${rate.toLocaleString('en-US')}/night`

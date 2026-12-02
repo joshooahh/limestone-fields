@@ -4,6 +4,8 @@ import JsonLd from '@/components/seo/JsonLd'
 import { landingPageSchema, breadcrumbSchema } from '@/lib/schema-constants'
 import LandingShell from '@/components/landing/LandingShell'
 import EventInquiryForm from '@/components/forms/EventInquiryForm'
+import BookTheProperty from '@/components/landing/BookTheProperty'
+import { CABIN_FROM_RATES } from '@/lib/cloudbeds'
 import {
   Argument,
   BODY,
@@ -25,7 +27,8 @@ import {
 
 /**
  * Small weddings landing page. Single path to the inquiry form; no site nav.
- * Facts (capacity, timeline, what's included) match /weddings. Pricing on inquiry.
+ * Facts (capacity, timeline, what's included) match /weddings. Prices and a whole-property
+ * date search are on the page (BookTheProperty); the inquiry form is the second path.
  */
 
 const PAGE_URL = 'https://limestonefields.com/small-weddings'
@@ -72,8 +75,8 @@ export default function SmallWeddingsPage() {
         headline="A wedding where everyone stays."
         kicker="Twenty-six guests. Ten cabins. One weekend."
         subhead="Every person you invite sleeps on the property, thirty steps from the ceremony and the fire. One wedding at a time, on sixteen acres of lake and land that do the decorating for you."
-        ctaText="Start an Inquiry"
-        ctaHref="#inquire"
+        ctaText="See Prices & Dates"
+        ctaHref="#book"
         backgroundImage="/images/writers-retreat/cabins-dusk.jpg"
         backgroundImageAlt="Cabins at dusk on Lake Limestone"
       />
@@ -89,6 +92,12 @@ export default function SmallWeddingsPage() {
           at.
         </p>
       </Statement>
+
+      <BookTheProperty
+        title="See your weekend, and hold it today."
+        intro="Pick your wedding weekend and see the price for your dates. If it's open, you can book it now, before anyone else does."
+        note="Booking holds the whole property for your weekend. After that, we'll be in touch to plan the day with you: the ceremony site, the timeline, and your vendors."
+      />
 
       <Argument
         eyebrow="Why twenty-six"
@@ -138,7 +147,7 @@ export default function SmallWeddingsPage() {
           'Parking for everyone, right on the property',
         ]}
         photo="barnKitchen"
-        footnote="You arrange: caterer and bar, a day-of coordinator, florals, music, and photography. Pricing and availability on inquiry."
+        footnote="You arrange: caterer and bar, a day-of coordinator, florals, music, and photography."
       />
 
       <Days
@@ -233,7 +242,7 @@ export default function SmallWeddingsPage() {
 
       <FAQ
         items={[
-          ['What does it cost?', 'Pricing depends on your dates and how you want to use the property, so we send it with your proposal rather than posting a single number. Tell us your date and headcount below and you will have a real figure within two business days.'],
+          ['What does it cost?', `The whole property is $${CABIN_FROM_RATES.fullPropertyWeekend.toLocaleString('en-US')} a night on Friday and Saturday and $${CABIN_FROM_RATES.fullProperty.toLocaleString('en-US')} a night Sunday to Thursday, with a two-night minimum. That is all ten cabins for 26 overnight guests, the barn, and the lakefront ceremony site, for your wedding alone. Pick your dates in the search above to see the exact price and book. Your caterer, bar, and other vendors are separate.`],
           ['Do you provide catering?', 'No, and on purpose. You bring the caterer, bar, and coordinator you trust, and the food is yours instead of a venue menu. The Commons has a full chef’s kitchen and an outdoor kitchen with a Santa Maria grill, and we will send you the vendors who already know the property.'],
           ['Can all our guests stay on site?', 'Yes. That is the point. Ten cabins sleep twenty-six: seven with a king bed for two, three suites that sleep four. Build the guest list to the cabins and nobody needs a hotel.'],
           ['What if our list is a little over twenty-six?', 'Tell us the real number. A few extra guests can join for the day and stay in Jewett or Groesbeck, fifteen minutes away. But the weekend works best when everyone who is there at midnight is also there at breakfast.'],
@@ -250,7 +259,7 @@ export default function SmallWeddingsPage() {
       <Inquire
         eyebrow="Start here"
         title="Tell us about the two of you."
-        intro="Your date, your guest list, and whatever you are picturing. We reply within two business days with availability, pricing, and honest answers."
+        intro="Questions about the day, the guest count, or vendors? Tell us your date and what you are picturing. We reply within two business days."
       >
         <EventInquiryForm
           eventType="small_wedding"
@@ -260,7 +269,7 @@ export default function SmallWeddingsPage() {
           groupLabel="Guest count *"
           detailsPlaceholder="What drew you here? What matters most about your celebration?"
           submitLabel="Send Inquiry"
-          footnote="We host one wedding at a time and care about the fit as much as the booking. Pricing and availability come with your proposal."
+          footnote="We host one wedding at a time and care about the fit as much as the booking."
         />
       </Inquire>
     </LandingShell>

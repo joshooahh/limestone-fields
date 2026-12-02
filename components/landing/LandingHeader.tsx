@@ -12,7 +12,7 @@ interface Props {
 }
 
 /** Minimal header for landing pages: logo, tagline, one CTA. Transparent over the hero, dark on scroll. */
-export default function LandingHeader({ tagline, ctaLabel = 'Start an inquiry', ctaHref = '#inquire' }: Props) {
+export default function LandingHeader({ tagline, ctaLabel = 'See prices & book', ctaHref = '#book' }: Props) {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)

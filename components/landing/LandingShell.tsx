@@ -22,7 +22,8 @@ export default function LandingShell({ tagline, footerTitle, footerSub, children
             <p className="text-[15px] mt-2">{footerSub}</p>
           </div>
           <nav className="flex flex-wrap gap-x-8 gap-y-3 font-subhead text-[11px] tracking-[0.22em] uppercase">
-            <Link href="#inquire" className="transition hover:text-white">Start an inquiry</Link>
+            <Link href="#book" className="transition hover:text-white">See prices & book</Link>
+            <Link href="#inquire" className="transition hover:text-white">Ask a question</Link>
             <Link href="/stay" className="transition hover:text-white">See the cabins</Link>
             <a href="mailto:hello@limestonefields.com" className="transition hover:text-white">hello@limestonefields.com</a>
           </nav>

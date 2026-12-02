@@ -4,6 +4,8 @@ import JsonLd from '@/components/seo/JsonLd'
 import { landingPageSchema, breadcrumbSchema } from '@/lib/schema-constants'
 import LandingShell from '@/components/landing/LandingShell'
 import EventInquiryForm from '@/components/forms/EventInquiryForm'
+import BookTheProperty from '@/components/landing/BookTheProperty'
+import { CABIN_FROM_RATES } from '@/lib/cloudbeds'
 import {
   Argument,
   BODY,
@@ -25,7 +27,8 @@ import {
 
 /**
  * Family reunions landing page. Single path to the inquiry form; no site nav.
- * Facts match /private-events (capacity, barn, farm, lake). Pricing on inquiry.
+ * Facts match /private-events (capacity, barn, farm, lake). Prices and a whole-property
+ * date search are on the page (BookTheProperty); the inquiry form is the second path.
  */
 
 const PAGE_URL = 'https://limestonefields.com/family-reunions'
@@ -72,8 +75,8 @@ export default function FamilyReunionsPage() {
         headline="Everyone under one sky."
         kicker="The whole place, for the whole family"
         subhead="Ten cabins so every household has its own door. One barn kitchen big enough for all of you. A farm the kids will not want to leave, and a lake out front for the grown-ups."
-        ctaText="Start an Inquiry"
-        ctaHref="#inquire"
+        ctaText="See Prices & Dates"
+        ctaHref="#book"
         backgroundImage="/images/writers-retreat/aerial.jpg"
         backgroundImageAlt="Aerial view of the cabins around the pond at Limestone Fields"
       />
@@ -88,6 +91,11 @@ export default function FamilyReunionsPage() {
           acres of lake and woods and farm, belongs to your family alone for the weekend.
         </p>
       </Statement>
+
+      <BookTheProperty
+        title="The whole place, for one price a night."
+        intro="Pick your weekend and see the price for your dates. If it's open, you can book it right now and the property is yours."
+      />
 
       <Argument
         eyebrow="Why here"
@@ -135,7 +143,7 @@ export default function FamilyReunionsPage() {
         ]}
         photo="barnKitchen"
         photoFirst
-        footnote="Bring your own groceries and cook together, or ask us to arrange a chef for the big night. Pricing and availability on inquiry."
+        footnote="Bring your own groceries and cook together, or ask us to arrange a chef for the big night."
       />
 
       <Days
@@ -231,7 +239,7 @@ export default function FamilyReunionsPage() {
 
       <FAQ
         items={[
-          ['What does it cost?', 'It depends on your dates and how many nights. We send real numbers with your proposal within two business days. Tell us your headcount and the dates you are hoping for.'],
+          ['What does it cost?', `The whole property is $${CABIN_FROM_RATES.fullProperty.toLocaleString('en-US')} a night Sunday to Thursday and $${CABIN_FROM_RATES.fullPropertyWeekend.toLocaleString('en-US')} a night on Friday and Saturday, with a two-night minimum. That is all ten cabins, the barn and its kitchens, and the lakefront for your family alone. Pick your dates in the search above to see the exact price and book.`],
           ['How many people can sleep here?', 'Twenty-six. Seven standard cabins sleep two in a king bed; three suites sleep four with a king and two full beds. Extended family can stay in Jewett or Groesbeck, fifteen minutes away, and join for the days.'],
           ['Is it good for kids?', 'Very. A working farm with Highland cattle, ducks, hens, and a garden; a tree swing; a pond; kayaks on the lake; and sixteen acres to run. It is also a real farm and a real lake, so little ones need a grown-up nearby, same as anywhere outdoors.'],
           ['Do you provide meals?', 'No, and most families prefer it that way. The Commons has a full chef’s kitchen and an outdoor kitchen with a Santa Maria grill, so you cook together. For the big night, we can arrange a chef who cooks over fire.'],
@@ -247,7 +255,7 @@ export default function FamilyReunionsPage() {
       <Inquire
         eyebrow="Start here"
         title="Tell us about your family."
-        intro="How many of you, when you are hoping to gather, and what you are celebrating. We reply within two business days with availability, pricing, and honest answers."
+        intro="Want a chef for the big night, a longer stay, or just to talk it through? Tell us how many of you and when. We reply within two business days."
       >
         <EventInquiryForm
           eventType="family_reunion"
@@ -258,7 +266,7 @@ export default function FamilyReunionsPage() {
           groupLabel="How many of you *"
           detailsPlaceholder="Ages, who's coming from where, what you're celebrating, anything we should know"
           submitLabel="Send Inquiry"
-          footnote="We host one family at a time. Pricing and availability come with your proposal; longer stays are welcome."
+          footnote="We host one family at a time. Longer stays are welcome."
         />
       </Inquire>
     </LandingShell>
