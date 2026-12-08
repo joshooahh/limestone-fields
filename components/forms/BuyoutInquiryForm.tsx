@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { trackInquirySubmitted } from '@/lib/analytics'
+import { leadSource } from '@/lib/attribution'
 import { buyoutInquirySchema, type BuyoutInquiryFormInput } from '@/lib/validations'
 import ContactPreferenceFields from './ContactPreferenceFields'
 
@@ -51,7 +52,7 @@ export default function BuyoutInquiryForm() {
       const response = await fetch('/api/buyout-inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, source: leadSource() }),
       })
 
       if (response.ok) {
