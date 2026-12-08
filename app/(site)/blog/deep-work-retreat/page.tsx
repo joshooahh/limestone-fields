@@ -59,6 +59,11 @@ const faqs = [
       'Many guests use it that way. Each cabin is private and quiet, there are no televisions, and nothing is scheduled for you. You work where you like and take your breaks at the Commons or on the land. It is two hours from Austin, Dallas, and Houston.',
   },
   {
+    question: 'Is there Wi-Fi for working?',
+    answer:
+      'Yes. There is Wi-Fi in the cabins and in the Commons, and it is good enough for video calls.',
+  },
+  {
     question: 'Where do I get coffee and meals?',
     answer:
       'At the Commons, which is open around the clock. It has a chef\u2019s kitchen, a communal table, and an outdoor kitchen with a Santa Maria grill, a Gozney pizza oven, and an offset smoker. The cabins have no kitchens, so coffee and breakfast mean a short walk, and the table is there when you want company.',
