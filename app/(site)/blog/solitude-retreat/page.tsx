@@ -197,10 +197,19 @@ export default function SolitudeRetreatPage() {
               />
 
               <p>
+                Each cabin is built for its own solitude. The seven standard cabins sit around
+                the pond and the three suites sit among two large oaks, spaced so each one
+                feels like its own place. Your cabin is yours, with the door closed and the
+                quiet to yourself.
+              </p>
+              <p>
                 The Commons stays open around the clock. It has a chef&apos;s kitchen, a
                 communal dining table, and an outdoor kitchen with a Santa Maria grill, a Gozney
-                pizza oven, and an offset smoker. Cook for yourself, or sit at the table if you
-                want other people nearby. Both are fine.
+                pizza oven, and an offset smoker. There is no kitchen or coffee maker in the
+                cabins, so the Commons is where you cook and make coffee. Cook for yourself,
+                or sit at the table if you want other people nearby. Both are fine.
+                Time alone tends to go deeper with a walk or a shared meal in between, and the
+                choice is always yours.
               </p>
 
               <h2 id="days">How the days can go</h2>
