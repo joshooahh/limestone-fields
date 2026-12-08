@@ -45,7 +45,9 @@ export async function POST(request: NextRequest) {
     // Send notification email
     await resend.emails.send({
       from: FROM_EMAIL,
-      to: CONTACT_EMAIL,
+      // Group-sales owner is Jaclyn (Josh, 2026-12-08); Josh and the shared inbox stay on copy.
+      to: 'jaclyn@limestonefields.com',
+      cc: Array.from(new Set([CONTACT_EMAIL, 'josh@limestonefields.com'])),
       replyTo: email,
       subject: `New ${EVENT_LABEL[eventType] ?? eventType ?? 'buyout'} inquiry from ${name}`,
       html: `
