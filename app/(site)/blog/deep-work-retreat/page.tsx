@@ -240,7 +240,7 @@ export default function DeepWorkRetreatPage() {
                   offsite with a whole-property buyout
                 </Link>
                 . If you want rest more than focus, the{' '}
-                <Link href="/blog/weekend-getaway-from-dallas">weekend getaway guide</Link> covers
+                <Link href="/blog/weekend-getaway-from-dallas">weekend guide from Dallas</Link> covers
                 that version. If you want to be alone on purpose, read about a{' '}
                 <Link href="/blog/solitude-retreat">solitude retreat</Link>.
               </p>
