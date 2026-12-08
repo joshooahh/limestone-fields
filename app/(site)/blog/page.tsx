@@ -25,6 +25,7 @@ const cardImage: Record<string, string> = {
   'weekend-getaway-from-dallas': '/images/blog/weekend-getaway-hero.jpg',
   'corporate-retreat-venues-texas': '/images/blog/corporate-retreat-hero.jpg',
   'deep-work-retreat': '/images/blog/deep-work-hero.jpg',
+  'solitude-retreat': '/images/blog/lake-limestone-hero.jpg',
   'intimate-wedding-venues-texas': '/images/blog/wedding-hero.jpg',
 }
 
