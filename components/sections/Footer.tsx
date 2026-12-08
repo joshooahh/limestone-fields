@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Instagram } from 'lucide-react'
 import Logo from '@/components/ui/Logo'
+import CookiePreferencesLink from '@/components/ui/CookiePreferencesLink'
 import FooterContactForm from '@/components/forms/FooterContactForm'
 
 interface FooterCta {
@@ -144,6 +145,7 @@ export default function Footer({
               <Link href="/policies/privacy" className="block hover:text-[#e8e4dc] transition">
                 Privacy Policy
               </Link>
+              <CookiePreferencesLink className="block text-left hover:text-[#e8e4dc] transition" />
               <Link href="/policies/terms" className="block hover:text-[#e8e4dc] transition">
                 Terms and Conditions
               </Link>

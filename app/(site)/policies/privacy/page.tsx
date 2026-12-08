@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
           <p>You have the right to request access to, correction of, or deletion of your personal information, and to opt out of any communications from us. To exercise any of these rights, contact us at hello@limestonefields.com.</p>
 
           <h2>Cookies</h2>
-          <p>Our website may use essential cookies to ensure basic functionality. We do not use cookies for advertising or cross-site tracking.</p>
+          <p>Our website uses essential cookies to keep the site and booking working. We also use Google Analytics to understand which pages are useful, and Google Ads measurement to tell which ads led to an inquiry; for that we may save an ad click identifier in your browser for up to 90 days. You can turn measurement and advertising cookies off at any time with the &ldquo;Cookie preferences&rdquo; link in the footer. In the European Economic Area and the United Kingdom they stay off until you accept.</p>
 
           <h2>Children&apos;s Privacy</h2>
           <p>Our website and services are not directed at children under the age of 13. We do not knowingly collect personal information from children.</p>
