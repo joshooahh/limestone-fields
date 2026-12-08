@@ -11,6 +11,14 @@ export interface BlogPostSummary {
 
 export const blogPosts: BlogPostSummary[] = [
   {
+    slug: 'solitude-retreat',
+    category: 'Retreats',
+    title: 'Solitude Retreat in Texas: A Quiet Cabin on Lake Limestone',
+    dek: 'A stay alone, on purpose. One private cabin on 16 acres at Lake Limestone, with nothing scheduled.',
+    publishedDate: 'December 8, 2026',
+    isoDate: '2026-12-08',
+  },
+  {
     slug: 'lake-limestone',
     category: 'The Lake',
     title: 'Lake Limestone, Texas: A Guide to the Quiet Lake',
