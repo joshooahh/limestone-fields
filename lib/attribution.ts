@@ -4,6 +4,8 @@
  * 90 days, same window Google Ads uses for click-through conversions) so every inquiry form can
  * attach it, and Ads conversions can later be matched to real inquiries.
  */
+import { adsAllowed } from './consent'
+
 const KEY = 'lf_attribution'
 const MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000
 const CLICK_IDS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid']
@@ -17,6 +19,7 @@ interface Stored {
 
 function read(): Stored | null {
   try {
+    if (typeof window !== 'undefined' && !adsAllowed()) return null
     const raw = window.localStorage.getItem(KEY)
     if (!raw) return null
     const s = JSON.parse(raw) as Stored
@@ -29,6 +32,8 @@ function read(): Stored | null {
 /** Call once per page load. Stores a new touch only when the URL carries a click ID or utm_*; otherwise keeps what's there. */
 export function captureAttribution() {
   if (typeof window === 'undefined') return
+  // Saved click IDs are advertising data: skip when the visitor has opted out (or is in an opt-in region and has not accepted).
+  if (!adsAllowed()) return
   try {
     const params = new URLSearchParams(window.location.search)
     const found: Record<string, string> = {}

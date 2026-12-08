@@ -1,4 +1,5 @@
 import AttributionCapture from '@/components/AttributionCapture'
+import ConsentBanner from '@/components/ConsentBanner'
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Inter, Fraunces, JetBrains_Mono } from 'next/font/google'
@@ -223,6 +224,17 @@ export default function RootLayout({
     >
 
       <head>
+        {/* Consent Mode v2 default, set BEFORE Tag Manager loads. US: measurement and ads on unless the
+            visitor opted out (lib/consent.ts); Europe/UK time zones: off until they accept. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+var eu=false;try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';eu=/^(Europe|Atlantic\\/(Reykjavik|Canary|Faroe|Madeira|Azores))\\//.test(tz)}catch(e){}
+var c=null;try{c=JSON.parse(localStorage.getItem('lf_consent')||'null')}catch(e){}
+var an=c?!!c.analytics:!eu,ad=c?!!c.ads:!eu;
+gtag('consent','default',{analytics_storage:an?'granted':'denied',ad_storage:ad?'granted':'denied',ad_user_data:ad?'granted':'denied',ad_personalization:ad?'granted':'denied',wait_for_update:500});`,
+          }}
+        />
         {/* Google Tag Manager — GTM-5NBW8QT2. Raw inline script (not next/script)
             so it renders directly in <head>; Next still emits its own font
             preloads and metadata ahead of it, which is expected. */}
@@ -285,6 +297,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </Script>
 
         <AttributionCapture />
+        <ConsentBanner />
         {children}
 
       </body>
