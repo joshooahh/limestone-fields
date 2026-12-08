@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
+import { trackInquirySubmitted } from '@/lib/analytics'
 import { buyoutInquirySchema, type BuyoutInquiryFormInput } from '@/lib/validations'
 import ContactPreferenceFields from './ContactPreferenceFields'
 
@@ -81,8 +82,10 @@ export default function EventInquiryForm({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, eventType, source: leadSource() }),
       })
-      if (response.ok) setSubmitted(true)
-      else setFailed(true)
+      if (response.ok) {
+        trackInquirySubmitted({ form: 'event', eventType, groupSize: Number(data.groupSize) })
+        setSubmitted(true)
+      } else setFailed(true)
     } catch (error) {
       console.error('Form submission error:', error)
       setFailed(true)

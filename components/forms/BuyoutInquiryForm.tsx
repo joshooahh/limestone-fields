@@ -20,6 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { trackInquirySubmitted } from '@/lib/analytics'
 import { buyoutInquirySchema, type BuyoutInquiryFormInput } from '@/lib/validations'
 import ContactPreferenceFields from './ContactPreferenceFields'
 
@@ -53,7 +54,10 @@ export default function BuyoutInquiryForm() {
         body: JSON.stringify(data),
       })
 
-      if (response.ok) setSubmitted(true)
+      if (response.ok) {
+        trackInquirySubmitted({ form: 'buyout', eventType: data.eventType, groupSize: Number(data.groupSize) })
+        setSubmitted(true)
+      }
     } catch (error) {
       console.error('Form submission error:', error)
     } finally {
