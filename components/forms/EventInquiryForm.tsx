@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { trackInquirySubmitted } from '@/lib/analytics'
+import { leadSource } from '@/lib/attribution'
 import { buyoutInquirySchema, type BuyoutInquiryFormInput } from '@/lib/validations'
 import ContactPreferenceFields from './ContactPreferenceFields'
 
@@ -31,16 +32,6 @@ interface Props {
  * /api/buyout-inquiry route, so submissions land in Sanity as Buyout Inquiry
  * documents and email hello@ exactly like the /buyouts and /weddings forms.
  */
-/** Landing path + utm_* params + referrer, so ad and search leads are attributable in Sanity and the email. */
-function leadSource(): string {
-  if (typeof window === 'undefined') return ''
-  const params = new URLSearchParams(window.location.search)
-  const utm = Array.from(params.entries()).filter(([k]) => k.startsWith('utm_') || k === 'gclid' || k === 'fbclid')
-  const parts = [window.location.pathname, ...utm.map(([k, v]) => `${k}=${v}`)]
-  if (document.referrer) parts.push(`ref=${document.referrer}`)
-  return parts.join(' ').slice(0, 500)
-}
-
 export default function EventInquiryForm({
   eventType,
   companyLabel,

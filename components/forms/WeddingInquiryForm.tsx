@@ -15,6 +15,7 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { trackInquirySubmitted } from '@/lib/analytics'
+import { leadSource } from '@/lib/attribution'
 import ContactPreferenceFields from './ContactPreferenceFields'
 
 const weddingSchema = z
@@ -80,6 +81,7 @@ export default function WeddingInquiryForm() {
         groupSize: data.guestCount,
         eventType: 'wedding_celebration',
         additionalDetails: data.additionalDetails || '',
+        source: leadSource(),
       }
 
       const response = await fetch('/api/buyout-inquiry', {

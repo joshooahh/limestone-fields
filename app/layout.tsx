@@ -1,3 +1,4 @@
+import AttributionCapture from '@/components/AttributionCapture'
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Inter, Fraunces, JetBrains_Mono } from 'next/font/google'
@@ -283,6 +284,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           `}
         </Script>
 
+        <AttributionCapture />
         {children}
 
       </body>
