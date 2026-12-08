@@ -14,6 +14,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form'
+import { trackInquirySubmitted } from '@/lib/analytics'
 import ContactPreferenceFields from './ContactPreferenceFields'
 
 const weddingSchema = z
@@ -87,7 +88,10 @@ export default function WeddingInquiryForm() {
         body: JSON.stringify(buyoutData),
       })
 
-      if (response.ok) setSubmitted(true)
+      if (response.ok) {
+        trackInquirySubmitted({ form: 'wedding', eventType: 'wedding_celebration', groupSize: Number(data.guestCount) })
+        setSubmitted(true)
+      }
     } catch (error) {
       console.error('Form submission error:', error)
     } finally {
