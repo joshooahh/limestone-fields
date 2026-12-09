@@ -214,7 +214,7 @@ export default function PropertyDateSearch({
                 }
                 className="inline-flex w-full items-center justify-center rounded-[78px] bg-[#253136] px-6 py-3 text-[13px] font-subhead uppercase tracking-[0.18em] text-[#b3c1ce] transition hover:bg-[#1e282c] md:w-auto md:px-8 md:tracking-[0.22em]"
               >
-                Book the whole property
+                Book now
               </a>
             </div>
           ) : avail.status === 'ok' && avail.wholePropertyOpen === false ? (
