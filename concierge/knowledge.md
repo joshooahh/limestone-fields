@@ -17,7 +17,7 @@ Items marked **[confirm]** are gaps. The agent answers only from this file plus 
 - Pets: pet-friendly cabins with advance notice; some cabins stay pet-free **[confirm rules and fee]**.
 - Check-in and check-out times **[confirm]**. Parking **[confirm]**.
 
-- **Confirmed by Josh (2026-10/11), usable:** church groups have stayed here; the space was built for rest and restoration; the property manager is a pastor (never name them); a one-acre organic vegetable garden; a commercial kitchen. A clergy rate exists in Cloudbeds but the agent may not quote it until it is taught to; send it to a person.
+- **Confirmed by Josh (2026-10/11), usable:** church groups have stayed here; the space was built for rest and restoration; the property manager is a pastor (never name them); a one-acre organic vegetable garden; a commercial kitchen. The clergy rate is taught to the agent at runtime from the service's own settings (section 8 appears below only when it is switched on); if section 8 is not present, send any clergy-rate question to a person.
 
 ## 2. Pricing and availability: always live, never from memory
 
