@@ -114,7 +114,7 @@ export default function OffersPage() {
       <section className="py-20 md:py-24 bg-[#253136] text-center">
         <div className="container max-w-2xl mx-auto px-6">
           <p className="font-headline text-[28px] md:text-[34px] leading-[1.25] text-[#f7f2e4] mb-8">
-            Giving a stay instead of taking one?
+            Giving a stay instead?
           </p>
           <Link
             href="/gift-cards"
